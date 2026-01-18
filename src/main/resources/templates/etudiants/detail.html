@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Détails Étudiant</title>
+</head>
+<body>
+    <div>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-person-fill me-2"></i>Détails de l'Étudiant</span>
+                <div>
+                    <a th:href="@{/etudiants/{id}/edit(id=${etudiant.id})}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil me-2"></i>Modifier
+                    </a>
+                    <a th:href="@{/etudiants/{id}/delete(id=${etudiant.id})}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Êtes-vous sûr ?')">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Informations Personnelles</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <th style="width: 150px;">ID:</th>
+                                <td th:text="${etudiant.id}"></td>
+                            </tr>
+                            <tr>
+                                <th>Matricule:</th>
+                                <td>
+                                    <span class="badge bg-secondary" th:text="${etudiant.matricule}"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Nom:</th>
+                                <td th:text="${etudiant.nom}"></td>
+                            </tr>
+                            <tr>
+                                <th>Prénom:</th>
+                                <td th:text="${etudiant.prenom}"></td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>
+                                    <i class="bi bi-envelope me-2"></i>
+                                    <a th:href="'mailto:' + ${etudiant.email}" th:text="${etudiant.email}"></a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Informations Académiques</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <th style="width: 180px;">Date d'Inscription:</th>
+                                <td th:text="${#temporals.format(etudiant.dateInscription, 'dd/MM/yyyy')}"></td>
+                            </tr>
+                            <tr>
+                                <th>Groupe:</th>
+                                <td>
+                                    <span class="badge bg-primary" th:text="${etudiant.groupe?.nom}"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Nombre d'Inscriptions:</th>
+                                <td>
+                                    <span class="badge bg-info" th:text="${#lists.size(etudiant.inscriptions)}"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Nombre de Notes:</th>
+                                <td>
+                                    <span class="badge bg-success" th:text="${#lists.size(etudiant.notes)}"></span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="/etudiants" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

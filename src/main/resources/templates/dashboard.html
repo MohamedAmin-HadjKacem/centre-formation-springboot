@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Centre de Formation</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --info-color: #36b9cc;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+        }
+        
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8f9fc;
+        }
+        
+        #wrapper {
+            display: flex;
+        }
+        
+        #sidebar {
+            width: var(--sidebar-width);
+            min-height: 100vh;
+            background: linear-gradient(180deg, #4e73df 0%, #224abe 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        
+        #sidebar .sidebar-brand {
+            height: 80px;
+            display: flex;
+            align-items-center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        #sidebar .sidebar-brand i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        #sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        #sidebar .nav-link i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        #sidebar .nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        #sidebar .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            border-left: 3px solid white;
+        }
+        
+        #content-wrapper {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .topbar {
+            height: 70px;
+            background: white;
+            padding: 0 1.5rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            border-radius: 0.35rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            padding: 0.75rem 1.25rem;
+            font-weight: 700;
+        }
+        
+        .stat-card {
+            border-left: 3px solid;
+            padding: 1.25rem;
+        }
+        
+        .stat-card.primary { border-left-color: var(--primary-color); }
+        .stat-card.success { border-left-color: var(--success-color); }
+        .stat-card.info { border-left-color: var(--info-color); }
+        .stat-card.warning { border-left-color: var(--warning-color); }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2e59d9;
+            border-color: #2653d4;
+        }
+        
+        .footer {
+            background-color: white;
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--secondary-color);
+            border-top: 1px solid #e3e6f0;
+            margin-top: auto;
+        }
+        
+        .text-gray-800 { color: #5a5c69; }
+        .text-gray-600 { color: #858796; }
+        .text-xs { font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <a class="sidebar-brand" href="/">
+                <i class="bi bi-mortarboard-fill"></i>
+                <span>Centre Formation</span>
+            </a>
+            
+            <ul class="nav flex-column mt-3">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+                
+                <li class="nav-item mt-3">
+                    <div class="px-3 text-white-50 small text-uppercase fw-bold">Gestion</div>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/etudiants">
+                        <i class="bi bi-people-fill"></i> Étudiants
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/cours">
+                        <i class="bi bi-book-fill"></i> Cours
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/formateurs">
+                        <i class="bi bi-person-badge-fill"></i> Formateurs
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/groupes">
+                        <i class="bi bi-collection-fill"></i> Groupes
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/specialites">
+                        <i class="bi bi-star-fill"></i> Spécialités
+                    </a>
+                </li>
+                
+                <li class="nav-item mt-3">
+                    <div class="px-3 text-white-50 small text-uppercase fw-bold">API</div>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/h2-console" target="_blank">
+                        <i class="bi bi-database-fill"></i> Console H2
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Content Wrapper -->
+        <div id="content-wrapper">
+            <!-- Topbar -->
+            <nav class="navbar topbar d-flex align-items-center">
+                <div class="d-flex align-items-center flex-grow-1">
+                    <h4 class="mb-0 text-gray-800">Dashboard</h4>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="me-3 text-gray-600 small">Centre de Formation</span>
+                    <div class="dropdown">
+                        <a class="btn btn-link text-gray-600" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle fs-4"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profil</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Paramètres</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <div class="container-fluid py-4">
+        <!-- Stats Row -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card stat-card primary">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-primary text-uppercase mb-1">Étudiants</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800" th:text="${totalEtudiants}">0</div>
+                        </div>
+                        <div class="text-primary">
+                            <i class="bi bi-people-fill fs-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card stat-card success">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-success text-uppercase mb-1">Cours</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800" th:text="${totalCours}">0</div>
+                        </div>
+                        <div class="text-success">
+                            <i class="bi bi-book-fill fs-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card stat-card info">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-info text-uppercase mb-1">Formateurs</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800" th:text="${totalFormateurs}">0</div>
+                        </div>
+                        <div class="text-info">
+                            <i class="bi bi-person-badge-fill fs-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card stat-card warning">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-warning text-uppercase mb-1">Inscriptions</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800" th:text="${totalInscriptions}">0</div>
+                        </div>
+                        <div class="text-warning">
+                            <i class="bi bi-clipboard-check-fill fs-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Row -->
+        <div class="row">
+            <div class="col-xl-8 col-lg-7">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-bar-chart-fill me-2"></i>Répartition des Étudiants par Groupe</span>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="groupeChart" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-4 col-lg-5">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-pie-chart-fill me-2"></i>Statistiques Générales
+                    </div>
+                    <div class="card-body">
+                        <canvas id="statsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Data Row -->
+        <div class="row mt-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-people me-2"></i>Derniers Étudiants</span>
+                        <a href="/etudiants" class="btn btn-sm btn-primary">Voir tous</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Matricule</th>
+                                        <th>Nom</th>
+                                        <th>Email</th>
+                                        <th>Groupe</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="etudiant, iterStat : ${etudiants}" th:if="${iterStat.index < 5}">
+                                        <td th:text="${etudiant['id']}"></td>
+                                        <td th:text="${etudiant['nom'] + ' ' + etudiant['prenom']}"></td>
+                                        <td th:text="${etudiant['email']}"></td>
+                                        <td>
+                                            <span class="badge bg-primary" th:text="${etudiant != null and etudiant['groupeNom'] != null ? etudiant['groupeNom'] : 'N/A'}"></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-book me-2"></i>Liste des Cours</span>
+                        <a href="/cours" class="btn btn-sm btn-primary">Voir tous</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Titre</th>
+                                        <th>Formateur</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="cours, iterStat : ${cours}" th:if="${iterStat.index < 5}">
+                                        <td><span class="badge bg-success" th:text="${cours['id']}"></span></td>
+                                        <td th:text="${cours['titre']}"></td>
+                                        <td th:text="${cours['formateurNom']}"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-lightning-fill me-2"></i>Actions Rapides
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3 mb-3">
+                                <a href="/etudiants/new" class="btn btn-outline-primary w-100 py-3">
+                                    <i class="bi bi-person-plus-fill fs-3 d-block mb-2"></i>
+                                    Ajouter Étudiant
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="/cours/new" class="btn btn-outline-success w-100 py-3">
+                                    <i class="bi bi-book-half fs-3 d-block mb-2"></i>
+                                    Créer Cours
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="/formateurs/new" class="btn btn-outline-info w-100 py-3">
+                                    <i class="bi bi-person-badge fs-3 d-block mb-2"></i>
+                                    Ajouter Formateur
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="/inscriptions/new" class="btn btn-outline-warning w-100 py-3">
+                                    <i class="bi bi-clipboard-plus fs-3 d-block mb-2"></i>
+                                    Nouvelle Inscription
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script th:inline="javascript">
+            // Données depuis le serveur (noms seulement pour éviter la sérialisation des entités)
+            const groupeLabels = [];
+            const groupeData = [];
+            
+            // Groupes - using Thymeleaf inline JavaScript
+            /*<![CDATA[*/
+            const groupesData = /*[[${groupes}]]*/ [];
+            groupesData.forEach(function(groupe) {
+                if (groupe && groupe.nom) {
+                    groupeLabels.push(groupe.nom);
+                    groupeData.push(0);
+                }
+            });
+            
+            // Compter les étudiants par groupe
+            const etudiantsData = /*[[${etudiants}]]*/ [];
+            etudiantsData.forEach(function(etudiant) {
+                if (etudiant && etudiant.groupeNom && etudiant.groupeNom !== 'N/A') {
+                    const index = groupeLabels.indexOf(etudiant.groupeNom);
+                    if (index !== -1) {
+                        groupeData[index]++;
+                    }
+                }
+            });
+            /*]]*/
+            
+            // Chart des groupes
+            const ctx1 = document.getElementById('groupeChart');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: groupeLabels,
+                    datasets: [{
+                        label: 'Nombre d\'étudiants',
+                        data: groupeData,
+                        backgroundColor: 'rgba(78, 115, 223, 0.8)',
+                        borderColor: 'rgba(78, 115, 223, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Chart statistiques
+            const ctx2 = document.getElementById('statsChart');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Groupes', 'Spécialités', 'Notes'],
+                    datasets: [{
+                        data: [
+                            [[${totalGroupes}]],
+                            [[${totalSpecialites}]],
+                            [[${totalNotes}]]
+                        ],
+                        backgroundColor: [
+                            'rgba(28, 200, 138, 0.8)',
+                            'rgba(54, 185, 204, 0.8)',
+                            'rgba(246, 194, 62, 0.8)'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        </script>
+            </div>
+            
+            <!-- Footer -->
+            <footer class="footer">
+                <div>© 2025 Centre de Formation. Tous droits réservés.</div>
+                <div class="mt-1">Système de Gestion Académique</div>
+            </footer>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

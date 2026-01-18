@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Détails Formateur</title>
+</head>
+<body>
+    <div>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-person-badge-fill me-2"></i>Détails du Formateur</span>
+                <div>
+                    <a th:href="@{/formateurs/{id}/edit(id=${formateur.id})}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil me-2"></i>Modifier
+                    </a>
+                    <a th:href="@{/formateurs/{id}/delete(id=${formateur.id})}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Êtes-vous sûr ?')">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Informations</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <th style="width: 120px;">ID:</th>
+                                <td th:text="${formateur.id}"></td>
+                            </tr>
+                            <tr>
+                                <th>Nom:</th>
+                                <td th:text="${formateur.nom}"></td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>
+                                    <i class="bi bi-envelope me-2"></i>
+                                    <a th:href="'mailto:' + ${formateur.email}" th:text="${formateur.email}"></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Spécialité:</th>
+                                <td>
+                                    <span class="badge bg-warning" th:text="${formateur.specialite?.nom}"></span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Cours Enseignés</h5>
+                        <div class="list-group">
+                            <div th:each="cours : ${formateur.cours}" class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1" th:text="${cours.titre}"></h6>
+                                    <span class="badge bg-success" th:text="${cours.code}"></span>
+                                </div>
+                                <p class="mb-1 small text-muted" th:text="${cours.description}"></p>
+                            </div>
+                        </div>
+                        
+                        <div th:if="${#lists.isEmpty(formateur.cours)}" class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Aucun cours assigné
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="/formateurs" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

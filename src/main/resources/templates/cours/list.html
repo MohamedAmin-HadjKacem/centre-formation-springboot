@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Cours</title>
+</head>
+<body>
+    <div>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-book-fill me-2"></i>Liste des Cours</span>
+                <a href="/cours/new" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>Nouveau Cours
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Code</th>
+                                <th>Titre</th>
+                                <th>Description</th>
+                                <th>Formateur</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cours : ${coursList}">
+                                <td th:text="${cours.id}"></td>
+                                <td>
+                                    <span class="badge bg-success" th:text="${cours.code}"></span>
+                                </td>
+                                <td th:text="${cours.titre}"></td>
+                                <td th:text="${cours.description}"></td>
+                                <td>
+                                    <span class="badge bg-info" th:text="${cours.formateur?.nom}"></span>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a th:href="@{/cours/{id}(id=${cours.id})}" 
+                                           class="btn btn-sm btn-info" title="Détails">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a th:href="@{/cours/{id}/edit(id=${cours.id})}" 
+                                           class="btn btn-sm btn-warning" title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a th:href="@{/cours/{id}/delete(id=${cours.id})}" 
+                                           class="btn btn-sm btn-danger" 
+                                           onclick="return confirm('Êtes-vous sûr ?')"
+                                           title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div th:if="${#lists.isEmpty(coursList)}" class="text-center py-5">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <p class="mt-3 text-muted">Aucun cours trouvé</p>
+                    <a href="/cours/new" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Ajouter le premier cours
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

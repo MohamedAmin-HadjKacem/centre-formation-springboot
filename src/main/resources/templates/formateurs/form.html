@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::title}, ~{::div})}">
+<head>
+    <title th:text="${formateur.id != null ? 'Modifier Formateur' : 'Nouveau Formateur'}">Formateur</title>
+</head>
+<body>
+    <div>
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-person-badge-fill me-2"></i>
+                <span th:text="${formateur.id != null ? 'Modifier Formateur' : 'Nouveau Formateur'}"></span>
+            </div>
+            <div class="card-body">
+                <form th:attr="action=${formateur.id != null ? '/formateurs/' + formateur.id : '/formateurs'}" 
+                      th:object="${formateur}" 
+                      method="post">
+                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nom" class="form-label">Nom <span class="text-danger">*</span></label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   th:field="*{nom}"
+                                   th:classappend="${#fields.hasErrors('nom')} ? 'is-invalid' : ''"
+                                   placeholder="Nom du formateur">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   th:field="*{email}"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                   placeholder="email@example.com">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="specialite" class="form-label">Spécialité</label>
+                        <select class="form-select" th:field="*{specialite}">
+                            <option value="">Sélectionner une spécialité</option>
+                            <option th:each="specialite : ${specialites}" 
+                                    th:value="${specialite.id}" 
+                                    th:text="${specialite.nom}"></option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="/formateurs" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Retour
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

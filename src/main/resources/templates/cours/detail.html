@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Détails Cours</title>
+</head>
+<body>
+    <div>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-book-fill me-2"></i>Détails du Cours</span>
+                <div>
+                    <a th:href="@{/cours/{id}/edit(id=${cours.id})}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil me-2"></i>Modifier
+                    </a>
+                    <a th:href="@{/cours/{id}/delete(id=${cours.id})}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Êtes-vous sûr ?')">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th style="width: 150px;">ID:</th>
+                        <td th:text="${cours.id}"></td>
+                    </tr>
+                    <tr>
+                        <th>Code:</th>
+                        <td><span class="badge bg-success" th:text="${cours.code}"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Titre:</th>
+                        <td th:text="${cours.titre}"></td>
+                    </tr>
+                    <tr>
+                        <th>Description:</th>
+                        <td th:text="${cours.description}"></td>
+                    </tr>
+                    <tr>
+                        <th>Formateur:</th>
+                        <td><span class="badge bg-info" th:text="${cours.formateur?.nom}"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Inscriptions:</th>
+                        <td><span class="badge bg-warning" th:text="${#lists.size(cours.inscriptions)}"></span></td>
+                    </tr>
+                </table>
+                
+                <div class="mt-4">
+                    <a href="/cours" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

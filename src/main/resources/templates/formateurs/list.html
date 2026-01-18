@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Formateurs</title>
+</head>
+<body>
+    <div>
+        <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-person-badge-fill me-2"></i>Liste des Formateurs</span>
+                        <a href="/formateurs/new" class="btn btn-primary">
+                            <i class="bi bi-plus-circle me-2"></i>Nouveau Formateur
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${#lists.isEmpty(formateurs)}" class="text-center py-5">
+                            <i class="bi bi-inbox display-1 text-muted"></i>
+                            <p class="mt-3 text-muted">Aucun formateur trouvé</p>
+                            <a href="/formateurs/new" class="btn btn-primary">
+                                <i class="bi bi-plus-circle me-2"></i>Ajouter le premier formateur
+                            </a>
+                        </div>
+
+                        <div th:if="${!#lists.isEmpty(formateurs)}" class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nom</th>
+                                        <th>Email</th>
+                                        <th>Spécialité</th>
+                                        <th>Cours</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="formateur : ${formateurs}">
+                                        <td th:text="${formateur.id}"></td>
+                                        <td>
+                                            <i class="bi bi-person-circle me-2"></i>
+                                            <span th:text="${formateur.nom}"></span>
+                                        </td>
+                                        <td th:text="${formateur.email}"></td>
+                                        <td>
+                                            <span class="badge bg-warning" th:text="${formateur.specialite != null ? formateur.specialite.nom : 'N/A'}"></span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info" th:text="${formateur.cours != null ? #lists.size(formateur.cours) : 0}"></span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a th:href="@{/formateurs/{id}(id=${formateur.id})}" 
+                                                   class="btn btn-sm btn-info" title="Détails">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a th:href="@{/formateurs/{id}/edit(id=${formateur.id})}" 
+                                                   class="btn btn-sm btn-warning" title="Modifier">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a th:href="@{/formateurs/{id}/delete(id=${formateur.id})}" 
+                                                   class="btn btn-sm btn-danger" 
+                                                   onclick="return confirm('Êtes-vous sûr ?')"
+                                                   title="Supprimer">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

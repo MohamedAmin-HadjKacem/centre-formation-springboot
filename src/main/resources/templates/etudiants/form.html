@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::title}, ~{::div})}">
+<head>
+    <title th:text="${etudiant.id != null ? 'Modifier Étudiant' : 'Nouvel Étudiant'}">Étudiant</title>
+</head>
+<body>
+    <div>
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-person-fill me-2"></i>
+                <span th:text="${etudiant.id != null ? 'Modifier Étudiant' : 'Nouvel Étudiant'}"></span>
+            </div>
+            <div class="card-body">
+                <form th:attr="action=${etudiant.id != null ? '/etudiants/' + etudiant.id : '/etudiants'}" 
+                      th:object="${etudiant}" 
+                      method="post">
+                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="matricule" class="form-label">Matricule <span class="text-danger">*</span></label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   th:field="*{matricule}"
+                                   th:classappend="${#fields.hasErrors('matricule')} ? 'is-invalid' : ''"
+                                   placeholder="Ex: ETU001">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('matricule')}" th:errors="*{matricule}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   th:field="*{email}"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                   placeholder="etudiant@email.com">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nom" class="form-label">Nom <span class="text-danger">*</span></label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   th:field="*{nom}"
+                                   th:classappend="${#fields.hasErrors('nom')} ? 'is-invalid' : ''"
+                                   placeholder="Nom de famille">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="prenom" class="form-label">Prénom <span class="text-danger">*</span></label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   th:field="*{prenom}"
+                                   th:classappend="${#fields.hasErrors('prenom')} ? 'is-invalid' : ''"
+                                   placeholder="Prénom">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="dateInscription" class="form-label">Date d'Inscription</label>
+                            <input type="date" 
+                                   class="form-control" 
+                                   th:field="*{dateInscription}">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="groupe" class="form-label">Groupe</label>
+                            <select class="form-select" th:field="*{groupe}">
+                                <option value="">Sélectionner un groupe</option>
+                                <option th:each="groupe : ${groupes}" 
+                                        th:value="${groupe.id}" 
+                                        th:text="${groupe.nom}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="/etudiants" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Retour
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
